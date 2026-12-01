@@ -33,6 +33,8 @@ lake build
 
 The main theorem is `IsometricRamsey.bound_twenty_three`. Left to Solve uses one statement file and one proof file. Its statement format requires a placeholder. Its unmodified checker accepted the 255,034-byte standalone proof with SHA-256 `0a322d1bdccb6533143e5f887a349361ecc798917953cba0b241658450320948`. The kernel audit reported only `propext`, `Classical.choice`, and `Quot.sound`. [Registry statement](submission/statements/mo-301400.lean) · [Registry proof](submission/proofs/mo-301400.lean) · [Local registry checker verdict](verification/proof-verdict.json)
 
+The Left to Solve statement asks whether a graph on fewer than 30 vertices suffices. The registry accepts a separate proof submission after the statement merges. [Statement PR #165793](https://github.com/lefttosolve2/open-math-agents/pull/165793)
+
 An independent implementation uses Python 3.10 or later and its standard library.
 
 ```sh
