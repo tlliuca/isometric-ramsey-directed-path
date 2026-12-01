@@ -1,8 +1,8 @@
 import RamseySpan
-import Std.Sat.CNF
+import RamseyLogic
 
 namespace RamseyMask
-open Std.Sat RamseyRUP
+open RamseyLogic RamseyRUP
 
 def opposite (i : Nat) : Nat := if i%2=0 then i+1 else i-1
 

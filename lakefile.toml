@@ -9,4 +9,4 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "IsometricRamsey"
-roots = ["RamseyFormula", "RamseySpan", "MaskTable", "RamseyMaskCertificate", "RamseyGeometry", "IsometricRamsey.Distance", "IsometricRamsey"]
+roots = ["RamseyLogic", "RamseyFormula", "RamseySpan", "MaskTable", "RamseyMaskCertificate", "RamseyGeometry", "IsometricRamsey.Distance", "IsometricRamsey"]

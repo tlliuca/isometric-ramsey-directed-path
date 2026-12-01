@@ -4,7 +4,7 @@ import Mathlib.Tactic.FinCases
 namespace RamseyGeometry
 open RamseyFormula
 abbrev V := Fin size
-private def masks : Array Nat := #[17825906, 25166021, 12583306, 6292244, 3146281, 3665, 6307, 12614, 25228, 17720, 117280, 201824, 403648, 807296, 567040, 3752960, 6458368, 12916736, 25833472, 18145280, 19431441, 5341208, 10682380, 21364742, 10223619]
+private def masks : Array Nat := #[4755762, 726161, 3164744, 4467460, 1228963, 5278481, 2311300, 705618, 4469289, 3156268, 856258, 5292588, 861443, 2429704, 1214676, 4737201, 2241602, 3227858, 4732168, 4494467, 2247220, 1253956, 821545]
 def edgeB (u v : V) : Bool := (masks[u.val]!).testBit v.val
 theorem edgeB_symm : ∀ u v, edgeB u v = edgeB v u := by decide
 theorem edgeB_irrefl : ∀ u, edgeB u u = false := by decide
@@ -29,168 +29,253 @@ private def unpack (x : Nat) : Int × Int × Int :=
   (signedByte (x%256), signedByte ((x/256)%256), signedByte (x/65536))
 private def goodRow (x : Nat) : Bool := decide (Shape (unpack x))
 
-private def chunk0 : List Nat := [134684, 1904387, 135746, 4395779, 271140, 2433541, 273993, 4730629, 407113, 4732679, 539714, 4406537, 135750, 4657923, 539718, 4668681, 540768, 6373641, 691051, 6982155]
+private def chunk0 : List Nat := [278057, 2637573, 279595, 2770181, 411685, 2377991, 412199, 2509575, 413227, 2772743, 536353, 2108937, 550949, 2386185, 820519, 2524173]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check0 : chunk0.all goodRow = true := by decide +kernel
-private def chunk1 : List Nat := [821609, 6850573, 822635, 6982669, 274000, 5320453, 407120, 5322503, 407636, 5585159, 685421, 7107595, 691055, 7244299, 822639, 7244813, 275067, 8008453, 407640, 5847303]
+private theorem check0 : chunk0.all goodRow = true := by rfl
+private def chunk1 : List Nat := [825641, 2660365, 1063201, 2111505, 1083687, 2525201, 136275, 5379331, 136789, 5510915, 137817, 5774083, 138331, 5905667, 277587, 5389573]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check1 : chunk1.all goodRow = true := by decide +kernel
-private def chunk2 : List Nat := [408156, 6109959, 540252, 6110985, 685424, 7435275, 691835, 8032011, 136323, 8525059, 408158, 6241031, 540254, 6242057, 540770, 6504713, 821631, 8292365, 825219, 8558093]
+private theorem check1 : chunk1.all goodRow = true := by rfl
+private def chunk2 : List Nat := [278103, 5652229, 279131, 5915397, 686933, 5536267, 691289, 5803275, 811859, 5399053, 825687, 5675021, 943955, 5400079, 950613, 5537807]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check2 : chunk2.all goodRow = true := by decide +kernel
-private def chunk3 : List Nat := [134686, 2035459, 136341, 9704707, 271146, 2826757, 275090, 9646853, 691858, 9670411, 825237, 9737741, 197678, 3081474, 198198, 3606274, 923686, 2562319, 924744, 4791567]
+private theorem check2 : chunk2.all goodRow = true := by rfl
+private def chunk3 : List Nat := [137892, 10820355, 138408, 11083011, 279208, 11092741, 279728, 11617541, 411768, 7948551, 413360, 11620103, 551032, 7956745, 552086, 9923849]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check3 : chunk3.all goodRow = true := by decide +kernel
-private def chunk4 : List Nat := [1062198, 3617809, 1196616, 4801299, 198200, 3737346, 1062200, 3748881, 1064531, 5390097, 924748, 5053711, 1196620, 5063443, 1197670, 6768403, 1477999, 7244823, 199285, 7604994]
+private theorem check3 : chunk3.all goodRow = true := by rfl
+private def chunk4 : List Nat := [690838, 9931531, 691364, 10849547, 1195561, 2637587, 1197099, 2770195, 1332003, 2249237, 1335337, 2646293, 1463587, 2249751, 1726755, 2250779]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check4 : chunk4.all goodRow = true := by decide +kernel
-private def chunk5 : List Nat := [1478003, 7506967, 1479029, 7639063, 925309, 8134415, 1064540, 6110993, 1344377, 7897621, 1348989, 8164373, 197682, 3343618, 199310, 9374466, 923688, 2693391, 925331, 9576207]
+private theorem check4 : chunk4.all goodRow = true := by rfl
+private def chunk5 : List Nat := [1745965, 2925851, 1858339, 2251293, 1874729, 2660893, 1877547, 2795293, 1878061, 2926877, 198703, 3016962, 200761, 3674370, 1474103, 3571479]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check5 : chunk5.all goodRow = true := by decide +kernel
-private def chunk6 : List Nat := [1349011, 9606165, 1479054, 9408535, 983814, 459278, 987189, 3412238, 1581612, 2958105, 1582647, 3548953, 1719605, 3423259, 1853495, 3557661, 1582670, 5187353, 1853518, 5196061]
+private theorem check5 : chunk5.all goodRow = true := by rfl
+private def chunk6 : List Nat := [1600303, 3041817, 1608245, 3443481, 1609271, 3575577, 1741621, 3445275, 2009911, 3582495, 2010681, 3714847, 198216, 4785922, 198760, 6883586]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check6 : chunk6.all goodRow = true := by decide +kernel
-private def chunk7 : List Nat := [1854549, 5524765, 1998169, 5798943, 987198, 4133134, 1719614, 4144155, 1721435, 5915931, 1998173, 6061087, 1999199, 6193183, 2130783, 6193697, 1583223, 7743769, 1854572, 7163165]
+private theorem check6 : chunk6.all goodRow = true := by rfl
+private def chunk7 : List Nat := [1194568, 4799251, 1197175, 7750931, 1600360, 6908441, 1608309, 7637785, 1741685, 7639579, 1746041, 7906587, 1877623, 7776029, 1878137, 7907613]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check7 : chunk7.all goodRow = true := by decide +kernel
-private def chunk8 : List Nat := [1998193, 7371807, 2003831, 7770655, 988813, 9180942, 1721962, 7030555, 1854058, 7031581, 1854574, 7294237, 2131844, 8750625, 2135693, 9213729, 983818, 721422, 988817, 9443086]
+private theorem check7 : chunk7.all goodRow = true := by rfl
+private def chunk8 : List Nat := [198218, 4916994, 199813, 8654082, 200841, 8917250, 1194570, 4930323, 1195651, 8535827, 1196165, 8667411, 1197191, 8799507, 1335427, 8544533]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check8 : chunk8.all goodRow = true := by decide +kernel
-private def chunk9 : List Nat := [1581616, 3220249, 1583247, 9316633, 2003855, 9343519, 2135697, 9475873, 1642256, 1117720, 1645117, 3939096, 2229512, 590883, 2239540, 3484963, 2376509, 3949093, 2504500, 3487271]
+private theorem check8 : chunk8.all goodRow = true := by rfl
+private def chunk9 : List Nat := [1335941, 8676117, 1874819, 8559133, 1877639, 8824605, 2006917, 8691231, 2010761, 8957727, 2109034, 7024417, 2110603, 9057569, 2111119, 9320225]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check9 : chunk9.all goodRow = true := by decide +kernel
-private def chunk10 : List Nat := [2239546, 3878179, 2504506, 3880487, 2510418, 5459751, 2653021, 6060585, 2784605, 6061099, 2785631, 6193195, 1645124, 4528920, 2376516, 4538917, 2378337, 6310693, 2785635, 6455339]
+private theorem check9 : chunk9.all goodRow = true := by rfl
+private def chunk10 : List Nat := [2249850, 8082723, 2250893, 9197859, 2386282, 7039013, 2389131, 9073957, 2922379, 9082413, 2925965, 9217069, 2111146, 11220769, 2111663, 11417889]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check10 : chunk10.all goodRow = true := by decide +kernel
-private def chunk11 : List Nat := [1646727, 8790296, 2378344, 6900517, 2785662, 8355883, 2790535, 8820011, 2240651, 9056547, 2378346, 7031589, 2378862, 7294245, 2510958, 7295271, 2652018, 7566889, 2658187, 9080361]
+private theorem check10 : chunk10.all goodRow = true := by rfl
+private def chunk11 : List Nat := [2249318, 6771491, 2249856, 8475939, 2524318, 10454311, 2525359, 11438375, 2646374, 6774825, 2660510, 10459433, 2172991, 4073760, 2173509, 4467488]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check11 : chunk11.all goodRow = true := by decide +kernel
-private def chunk12 : List Nat := [1642262, 1510936, 1646742, 9904408, 2229516, 853027, 2240656, 9515299, 2658192, 9539113, 2790550, 9934123, 328210, 1245956, 329788, 4000004, 2300186, 1775650, 2303043, 4334882]
+private theorem check11 : chunk11.all goodRow = true := by rfl
+private def chunk12 : List Nat := [3016964, 329775, 3032891, 3819055, 3164475, 3819569, 3176005, 4486961, 3296059, 3820083, 3310143, 4096819, 3310657, 4228403, 3311173, 4491059]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check12 : chunk12.all goodRow = true := by decide +kernel
-private def chunk13 : List Nat := [2896956, 4011309, 3033411, 4343855, 329792, 4262148, 2896960, 4273453, 2898522, 5978925, 2303050, 4924706, 3033418, 4933679, 3035239, 6705455, 3181419, 6982193, 2304641, 8399650]
+private theorem check12 : chunk12.all goodRow = true := by rfl
+private def chunk13 : List Nat := [3674372, 331833, 3690811, 3821625, 3711297, 4235321, 2171474, 5448480, 2173025, 6301984, 3310177, 6325043, 3310691, 6456627, 3571551, 6192695]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check13 : chunk13.all goodRow = true := by decide +kernel
-private def chunk14 : List Nat := [2898526, 6241069, 3308408, 7961139, 3314305, 8426291, 330889, 8916228, 3181445, 8686129, 3182729, 8950065, 328212, 1377028, 330903, 9833732, 2300192, 2168866, 2304660, 9775906]
+private theorem check13 : chunk13.all goodRow = true := by rfl
+private def chunk14 : List Nat := [3582567, 6728503, 3711331, 6463545, 3714919, 6729273, 2171482, 5972768, 2173082, 10168608, 2173607, 10890016, 2174121, 11021600, 3176103, 10909489]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check14 : chunk14.all goodRow = true := by decide +kernel
-private def chunk15 : List Nat := [3182743, 9867569, 3314324, 9802547, 3423302, 4668725, 3424352, 6373685, 3557706, 4933687, 3559527, 6705463, 3691623, 6706489, 3824224, 6380347, 461961, 8916230, 3424356, 6635829]
+private theorem check14 : chunk14.all goodRow = true := by rfl
+private def chunk15 : List Nat := [3176617, 11041073, 3310234, 10191667, 3311271, 10913587, 3445410, 10720053, 3446441, 11048757, 329836, 7145732, 330378, 9112324, 1251466, 9115922]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check15 : chunk15.all goodRow = true := by decide +kernel
-private def chunk16 : List Nat := [3824228, 6642491, 3825278, 8347451, 461451, 9046790, 461965, 9178374, 2961547, 9056556, 3559534, 7295287, 3691630, 7296313, 3692146, 7558969, 2958122, 2826796, 2962066, 9646892]
+private theorem check15 : chunk15.all goodRow = true := by rfl
+private def chunk16 : List Nat := [1251987, 9575186, 3819116, 7161659, 3819636, 7686459, 4367251, 9609795, 4368535, 9873731, 4487028, 7697989, 4501655, 9875781, 329838, 7276804]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check16 : chunk16.all goodRow = true := by decide +kernel
-private def chunk17 : List Nat := [3548970, 2827831, 3692668, 8214841, 3824764, 8215867, 3825280, 8478523, 459284, 1377030, 461975, 9833734, 3412244, 1380405, 3825282, 8609595, 3487312, 5322548, 3487828, 5585204]
+private theorem check16 : chunk16.all goodRow = true := by rfl
+private def chunk17 : List Nat := [330382, 9374468, 331435, 11144964, 331949, 11276548, 1250942, 8328978, 1251470, 9378066, 1253035, 11149074, 3819118, 7292731, 3821741, 11292987]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check17 : chunk17.all goodRow = true := by decide +kernel
-private def chunk18 : List Nat := [3949132, 5063485, 3950182, 6768445, 4084564, 5591615, 4218982, 6775105, 592501, 7605000, 3487830, 5716276, 4084566, 5722687, 4086897, 7363903, 592523, 9046792, 593037, 9178376]
+private theorem check17 : chunk17.all goodRow = true := by rfl
+private def chunk18 : List Nat := [3956350, 8347453, 3958443, 11167549, 4234923, 11181889, 4235437, 11313473, 3882067, 5389626, 3882583, 5652282, 3883611, 5915450, 4728098, 2303049]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check18 : chunk18.all goodRow = true := by decide +kernel
-private def chunk19 : List Nat := [1119885, 9180944, 3950186, 7030589, 4218986, 7037249, 4220036, 8742209, 590898, 3343624, 592526, 9374472, 3484978, 3353652, 4086906, 8084799, 1117726, 2035472, 1119381, 9704720]
+private theorem check18 : chunk18.all goodRow = true := by rfl
+private def chunk19 : List Nat := [4749405, 6060361, 4859682, 2303563, 4883031, 5669707, 5006163, 5399117, 5019991, 5675085, 5122850, 2304591, 5152087, 5676111, 5154651, 5940815]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check19 : chunk19.all goodRow = true := by decide +kernel
-private def chunk20 : List Nat := [3939102, 2038333, 4086908, 8215871, 4087424, 8478527, 4219520, 8479553, 4011320, 3748924, 4013651, 5390140, 4343886, 5196099, 4344917, 5524803, 4479827, 5397061, 4613717, 5531463]
+private theorem check19 : chunk19.all goodRow = true := by rfl
+private def chunk20 : List Nat := [5156957, 6074703, 459286, 1508102, 461435, 7998214, 462465, 8392454, 3871510, 1511994, 3882078, 6241594, 4614779, 8022855, 4615807, 8286023]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check20 : chunk20.all goodRow = true := by decide +kernel
-private def chunk21 : List Nat := [4344940, 7163203, 4613740, 7169863, 4614771, 7498567, 1777277, 8134426, 4013660, 6111036, 4479836, 6117957, 4481657, 7889733, 1245962, 721426, 1250961, 9443090, 4000010, 723004]
+private theorem check20 : chunk20.all goodRow = true := by rfl
+private def chunk21 : List Nat := [5006174, 6251085, 5021313, 8429389, 5287295, 8301649, 5287809, 8433233, 459290, 1770246, 461452, 9243398, 3871514, 1774138, 3883683, 10634042]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check21 : chunk21.all goodRow = true := by decide +kernel
-private def chunk22 : List Nat := [4614794, 9136967, 1775656, 2693402, 1777299, 9576218, 4334888, 2696259, 4406590, 4144194, 4408411, 5915970, 4732730, 3880521, 4738642, 5459785, 4874587, 5922891, 5002578, 5461069]
+private theorem check21 : chunk21.all goodRow = true := by rfl
+private def chunk22 : List Nat := [4614796, 9268039, 4615314, 9661767, 4748434, 9663817, 4749477, 10778953, 5154723, 10659407, 5157029, 10793295, 2301998, 3088674, 2303081, 6825250]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check22 : chunk22.all goodRow = true := by decide +kernel
-private def chunk23 : List Nat := [1908349, 8134428, 2435195, 8005924, 2435709, 8137508, 4738648, 5853001, 5002584, 5854285, 5008496, 7433549, 1908353, 8396572, 1908867, 8528156, 2435713, 8399652, 4408418, 6505794]
+private theorem check22 : chunk22.all goodRow = true := by rfl
+private def chunk23 : List Nat := [5536363, 6978389, 5537391, 7241557, 5803371, 6982745, 5804909, 7115353, 6060393, 6846557, 6068077, 7116381, 2302008, 3744034, 2303624, 8988450]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check23 : chunk23.all goodRow = true := by decide +kernel
-private def chunk24 : List Nat := [4874594, 6512715, 4876415, 8284491, 2433584, 3220260, 2435215, 9316644, 4730672, 3223113, 4876938, 9136971, 5008500, 7695693, 5009034, 9137997, 1904406, 1510940, 1908886, 9904412]
+private theorem check23 : chunk23.all goodRow = true := by rfl
+private def chunk24 : List Nat := [5399200, 10576723, 5400238, 11495251, 5537452, 11370325, 5537966, 11501909, 5669768, 9011799, 5675168, 10590551, 1377032, 590356, 1382507, 6953236]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check24 : chunk24.all goodRow = true := by decide +kernel
-private def chunk25 : List Nat := [4395798, 1512002, 4876424, 9005387, 4876940, 9268043, 5009036, 9269069, 3617856, 4273462, 3619418, 5978934, 4801348, 4538952, 4803169, 6310728, 5132890, 5985103, 5269345, 6317649]
+private theorem check24 : chunk24.all goodRow = true := by rfl
+private def chunk25 : List Nat := [3998984, 590908, 4012614, 4668220, 6191723, 6978399, 6192751, 7241567, 6425864, 592995, 6442310, 4672611, 6463601, 7381347, 6688520, 593511]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check25 : chunk25.all goodRow = true := by decide +kernel
-private def chunk26 : List Nat := [2566785, 8399654, 3619422, 6241078, 5132894, 6247247, 5134456, 7952719, 4803176, 6900552, 5269352, 6907473, 5271173, 8679249, 2562336, 2168870, 2566804, 9775910, 4791584, 2169928]
+private theorem check25 : chunk25.all goodRow = true := by rfl
+private def chunk26 : List Nat := [6721899, 6983783, 6728559, 7252583, 6729329, 7384935, 4012616, 4799292, 4015223, 7750972, 5448484, 2433618, 5463161, 7888210, 6301988, 2435169]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check26 : chunk26.all goodRow = true := by decide +kernel
-private def chunk27 : List Nat := [3081484, 853038, 3092624, 9515310, 3606284, 853558, 5271180, 9269073, 5397092, 6642515, 5398142, 8347475, 5531496, 6907477, 5533317, 8679253, 5665413, 8680279, 5798014, 8354137]
+private theorem check26 : chunk26.all goodRow = true := by rfl
+private def chunk27 : List Nat := [6325107, 7504481, 6331511, 7773537, 6442312, 4803683, 6456691, 7504995, 6596215, 7776101, 6596729, 7907685, 1382538, 9115924, 1383059, 9575188]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check27 : chunk27.all goodRow = true := by decide +kernel
-private def chunk28 : List Nat := [5398146, 8609619, 5798018, 8616281, 5799060, 9796953, 3737356, 853560, 5533324, 9269077, 5665420, 9270103, 5665936, 9532759, 5461102, 7296338, 5461618, 7558994, 5922922, 7037275]
+private theorem check27 : chunk27.all goodRow = true := by rfl
+private def chunk28 : List Nat := [5462163, 9591122, 5463191, 9854290, 6191754, 9141087, 6192275, 9600351, 6192789, 9731935, 6595475, 9609829, 6596759, 9873765, 6721930, 9146471]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check28 : chunk28.all goodRow = true := by decide +kernel
-private def chunk29 : List Nat := [5923972, 8742235, 6058354, 7565405, 6192772, 8748895, 3868426, 722490, 3878192, 3222586, 4131082, 723006, 5461620, 7690066, 6058356, 7696477, 6060687, 9337693, 3868428, 853562]
+private theorem check28 : chunk28.all goodRow = true := by rfl
+private def chunk29 : List Nat := [6728597, 9742951, 590910, 4130056, 593049, 9964808, 3088680, 2695214, 3093122, 8598318, 4668222, 4143686, 4672130, 8604486, 4672665, 9981254]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check29 : chunk29.all goodRow = true := by decide +kernel
-private def chunk30 : List Nat := [4131084, 854078, 4133142, 1511486, 5923976, 9004379, 6192776, 9011039, 6193814, 9929567, 5985110, 5722714, 5987441, 7363930, 6317676, 7169889, 6318707, 7498593, 6453617, 7370851]
+private theorem check29 : chunk29.all goodRow = true := by rfl
+private def chunk30 : List Nat := [4673181, 10243910, 6825256, 2696297, 6845058, 8614761, 6846109, 10254185, 7375234, 8620145, 7381401, 10002545, 590364, 1901320, 590914, 4392200]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check30 : chunk30.all goodRow = true := by decide +kernel
-private def chunk31 : List Nat := [6587507, 7505253, 4262154, 723008, 6318730, 9136993, 6587530, 9143653, 6588561, 9472357, 5987450, 8084826, 6453626, 8091747, 6455443, 9601379, 6380380, 6117984, 6382201, 7889760]
+private theorem check30 : chunk30.all goodRow = true := by rfl
+private def chunk31 : List Nat := [4668226, 4405830, 4673191, 10899270, 6846119, 10909545, 6846633, 11041129, 6953244, 1906795, 6982818, 10718571, 7115426, 10720109, 7116457, 11048813]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check31 : chunk31.all goodRow = true := by decide +kernel
-private def chunk32 : List Nat := [6706520, 5854311, 6712432, 7433575, 6848377, 7896681, 6976368, 7434859, 4924712, 2696266, 6712438, 7826791, 6976374, 7828075, 6982286, 9407339, 4659998, 2038342, 4922654, 2038858]
+private theorem check31 : chunk31.all goodRow = true := by rfl
+private def chunk32 : List Nat := [2433620, 5579556, 3225215, 8271664, 6908539, 8022888, 6909567, 8286056, 7637883, 8030837, 7639677, 8164213, 7640191, 8295797, 7888212, 5594233]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check32 : chunk32.all goodRow = true := by decide +kernel
-private def chunk33 : List Nat := [4924714, 2827338, 6382208, 8479584, 6848384, 8486505, 6850197, 9733993, 5591646, 6247252, 5593208, 7952724, 6775138, 6512742, 6776959, 8284518, 7106680, 7958893, 7243135, 8291439]
+private theorem check32 : chunk32.all goodRow = true := by rfl
+private def chunk33 : List Nat := [7906685, 8168569, 3225258, 11220784, 3225775, 11417904, 4785934, 984648, 4803742, 10440008, 4804783, 11424072, 6883598, 985192, 6908560, 9530216]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check33 : chunk33.all goodRow = true := by decide +kernel
-private def chunk34 : List Nat := [5053726, 2038860, 5055786, 2827340, 5318442, 2827856, 5593212, 8214868, 7106684, 8221037, 7108242, 9664365, 5053728, 2169932, 6776966, 8874342, 7243142, 8881263, 7244951, 9866607]
+private theorem check33 : chunk33.all goodRow = true := by rfl
+private def chunk34 : List Nat := [6909610, 11235176, 6910127, 11432296, 7505054, 10454387, 7506095, 11438451, 7637904, 9538165, 7640234, 11244917, 5579558, 2564692, 5592707, 8542036]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check34 : chunk34.all goodRow = true := by decide +kernel
-private def chunk35 : List Nat := [7370882, 8616305, 7371924, 9796977, 7505286, 8881267, 7507095, 9866611, 7639191, 9867637, 7770772, 9802615, 7434892, 9270128, 7435408, 9532784, 7896712, 9011065, 7897750, 9929593]
+private theorem check34 : chunk34.all goodRow = true := by rfl
+private def chunk35 : List Nat := [6250627, 8544606, 6251141, 8676190, 8271666, 3356287, 8301705, 8957311, 8429445, 8691329, 8433289, 8957825, 1512004, 4526870, 1514662, 10951958]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check35 : chunk35.all goodRow = true := by decide +kernel
-private def chunk36 : List Nat := [8032144, 9539195, 8164502, 9934205, 7958900, 7696504, 7961231, 9337720, 8291466, 9143679, 8292497, 9472383, 8426383, 9343617, 8558225, 9475971, 8354170, 8091774, 8355987, 9601406]
+private theorem check35 : chunk35.all goodRow = true := by rfl
+private def chunk36 : List Nat := [5579562, 2826836, 5592732, 10311508, 5593766, 10967892, 5594289, 11558228, 6241604, 4537438, 6250652, 10314078, 6251686, 10970462, 8168102, 10986365]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check36 : chunk36.all goodRow = true := by decide +kernel
-private def chunk37 : List Nat := [8680310, 7828101, 8686222, 9407365, 8820115, 9606279, 8950158, 9408649, 7565436, 8221042, 7566994, 9664370, 8748928, 8486532, 8750741, 9734020, 9080466, 9670539, 9213845, 9737869]
+private theorem check36 : chunk36.all goodRow = true := by rfl
+private def chunk37 : List Nat := [8168625, 11576701, 3354218, 7024434, 3355787, 9057586, 3356303, 9320242, 4917002, 722506, 4933226, 7030602, 7563626, 7039090, 7566475, 9074034]
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 1000000 in
-private theorem check37 : chunk37.all goodRow = true := by decide +kernel
-private def chunks : List (List Nat) := [chunk0, chunk1, chunk2, chunk3, chunk4, chunk5, chunk6, chunk7, chunk8, chunk9, chunk10, chunk11, chunk12, chunk13, chunk14, chunk15, chunk16, chunk17, chunk18, chunk19, chunk20, chunk21, chunk22, chunk23, chunk24, chunk25, chunk26, chunk27, chunk28, chunk29, chunk30, chunk31, chunk32, chunk33, chunk34, chunk35, chunk36, chunk37]
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 2000000 in
+private theorem check37 : chunk37.all goodRow = true := by rfl
+private def chunk38 : List Nat := [8654090, 724101, 8691345, 9478021, 8917258, 725129, 8941930, 7041161, 8957327, 9350281, 8957841, 9481865, 2564696, 5841702, 2567333, 10759462]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check38 : chunk38.all goodRow = true := by rfl
+private def chunk39 : List Nat := [3355794, 9647410, 7566482, 9663858, 7567525, 10778994, 8542040, 5854851, 8559267, 10656643, 8824739, 10659463, 8827045, 10793351, 721982, 4130058]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check39 : chunk39.all goodRow = true := by rfl
+private def chunk40 : List Nat := [724121, 9964810, 1643070, 4133656, 1643616, 6362392, 1645723, 10099992, 8082774, 5723258, 8085344, 6381178, 9197910, 5724301, 9216667, 10134413]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check40 : chunk40.all goodRow = true := by rfl
+private def chunk41 : List Nat := [9463648, 6383249, 9478041, 10002065, 721988, 4523274, 722510, 5179146, 1643076, 4526872, 1645734, 10951960, 7030606, 5195370, 7039094, 7825770]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check41 : chunk41.all goodRow = true := by rfl
+private def chunk42 : List Nat := [9074038, 7828619, 9082545, 11573131, 9216678, 10986381, 9217201, 11576717, 3481896, 2695220, 3486338, 8598324, 7677224, 2696308, 7697026, 8614772]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check42 : chunk42.all goodRow = true := by rfl
+private def chunk43 : List Nat := [7698077, 10254196, 9591126, 5724307, 9609883, 10134419, 9841960, 2698391, 9854294, 5725335, 9873819, 10135703, 9875869, 10268823, 3486340, 8729396]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check43 : chunk43.all goodRow = true := by rfl
+private def chunk44 : List Nat := [3487905, 10500404, 7145740, 854124, 7161676, 5064300, 7172257, 10514796, 7686476, 5064820, 7697028, 8745844, 9112332, 854666, 9146527, 10391946]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check44 : chunk44.all goodRow = true := by rfl
+private def chunk45 : List Nat := [9743007, 10398613, 9743521, 10530197, 2695222, 3612968, 5723262, 8344918, 6381182, 8347488, 6383275, 11167584, 8598326, 3617410, 8620205, 11307394]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check45 : chunk45.all goodRow = true := by rfl
+private def chunk46 : List Nat := [10002091, 11181977, 10002605, 11313561, 852506, 1770252, 854668, 9243404, 4264730, 1774144, 4276899, 10634048, 6493466, 1774690, 6509400, 5853794]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check46 : chunk46.all goodRow = true := by rfl
+private def chunk47 : List Nat := [6512252, 8216418, 6513827, 10642786, 10049368, 5854872, 10066595, 10656664, 10362650, 1777311, 10387836, 8224927, 10391948, 9277599, 4276904, 11092800]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check47 : chunk47.all goodRow = true := by rfl
+private def chunk48 : List Nat := [4277424, 11617600, 5064824, 7948620, 5066416, 11620172, 6509404, 6115938, 6513832, 11101538, 8726316, 2958980, 8745848, 7959172, 8750768, 11634564]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check48 : chunk48.all goodRow = true := by rfl
+private def chunk49 : List Nat := [10037548, 2959512, 10049372, 6117016, 10066600, 11115416, 10067120, 11640216, 1770256, 1114650, 1777326, 11476762, 8224428, 11370364, 8224942, 11501948]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check49 : chunk49.all goodRow = true := by rfl
+private def chunk50 : List Nat := [9243408, 1116812, 9268080, 7432844, 9277100, 11374476, 9277614, 11506060, 9647416, 3749010, 9661808, 7433362, 9671852, 11376018, 1906302, 8328988]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check50 : chunk50.all goodRow = true := by rfl
+private def chunk51 : List Nat := [1906830, 9378076, 1908395, 11149084, 5985406, 8344922, 6643326, 8347492, 6645419, 11167588, 10714494, 8354978, 10718606, 9407650, 10720148, 9802402]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check51 : chunk51.all goodRow = true := by rfl
+private def chunk52 : List Nat := [11048852, 9803433, 1901328, 1114652, 1908398, 11476764, 4392208, 1115202, 4405840, 5323586, 4407456, 10568002, 6644384, 10576740, 6645422, 11495268]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check52 : chunk52.all goodRow = true := by rfl
+private def chunk53 : List Nat := [10191752, 9011866, 10197152, 10590618, 10899280, 5328551, 10913672, 9012903, 3612970, 2826294, 3616886, 7811382, 3617414, 8860470, 7292750, 5195374]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check53 : chunk53.all goodRow = true := by rfl
+private def chunk54 : List Nat := [7301238, 7825774, 9794934, 7828628, 9803441, 11573140, 11293006, 5197997, 11307398, 8882349, 984132, 4523278, 984654, 5179150, 2036292, 4526878]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check54 : chunk54.all goodRow = true := by rfl
+private def chunk55 : List Nat := [2038950, 10951966, 6765892, 4537446, 6774940, 10314086, 6775974, 10970470, 10436932, 4538526, 10440014, 5196958, 10454406, 8881310, 10459548, 10328222]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check55 : chunk55.all goodRow = true := by rfl
+private def chunk56 : List Nat := [11424078, 5197999, 11438470, 8882351, 2038436, 10820382, 2038952, 11083038, 6771548, 6115942, 6775976, 11101542, 8475996, 6116480, 8486052, 10845568]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check56 : chunk56.all goodRow = true := by rfl
+private def chunk57 : List Nat := [9538198, 9931664, 9538724, 10849680, 11244950, 9933994, 2957368, 3744044, 2958984, 8988460, 7942456, 3747960, 7948624, 5326968, 7956848, 7432312]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check57 : chunk57.all goodRow = true := by rfl
+private def chunk58 : List Nat := [7959176, 9007992, 9909560, 3749014, 9923952, 7433366, 9933996, 11376022, 11620176, 5328560, 11634568, 9012912]
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 1000000 in
+private theorem check58 : chunk58.all goodRow = true := by rfl
+private def chunks : List (List Nat) := [chunk0, chunk1, chunk2, chunk3, chunk4, chunk5, chunk6, chunk7, chunk8, chunk9, chunk10, chunk11, chunk12, chunk13, chunk14, chunk15, chunk16, chunk17, chunk18, chunk19, chunk20, chunk21, chunk22, chunk23, chunk24, chunk25, chunk26, chunk27, chunk28, chunk29, chunk30, chunk31, chunk32, chunk33, chunk34, chunk35, chunk36, chunk37, chunk38, chunk39, chunk40, chunk41, chunk42, chunk43, chunk44, chunk45, chunk46, chunk47, chunk48, chunk49, chunk50, chunk51, chunk52, chunk53, chunk54, chunk55, chunk56, chunk57, chunk58]
+set_option maxRecDepth 24000 in
+set_option maxHeartbeats 3000000 in
 private theorem rows_eq : triples.toList = chunks.flatten.map unpack := by rfl
 
+set_option maxRecDepth 6000 in
 private theorem shape_check : triples.all (fun t => decide (Shape t)) = true := by
   rw [← Array.all_toList, rows_eq, List.all_map]
   change chunks.flatten.all goodRow = true
   rw [List.all_flatten]
-  simp only [chunks, List.all_cons, List.all_nil, Bool.and_true, check0, check1, check2, check3, check4, check5, check6, check7, check8, check9, check10, check11, check12, check13, check14, check15, check16, check17, check18, check19, check20, check21, check22, check23, check24, check25, check26, check27, check28, check29, check30, check31, check32, check33, check34, check35, check36, check37]
+  simp only [chunks, List.all_cons, List.all_nil, Bool.and_true, check0, check1, check2, check3, check4, check5, check6, check7, check8, check9, check10, check11, check12, check13, check14, check15, check16, check17, check18, check19, check20, check21, check22, check23, check24, check25, check26, check27, check28, check29, check30, check31, check32, check33, check34, check35, check36, check37, check38, check39, check40, check41, check42, check43, check44, check45, check46, check47, check48, check49, check50, check51, check52, check53, check54, check55, check56, check57, check58]
 
 private theorem no_common {u v : V} (h : (masks[u.val]! &&& masks[v.val]!) = 0) :
     ∀ w, ¬ (edgeB u w = true ∧ edgeB w v = true) := by
@@ -233,12 +318,12 @@ theorem directed_geodesic (unsat : cnf.Unsat) (D : V → V → Prop)
       ∀ w, ¬ (edgeB a w = true ∧ edgeB w d = true) := by
   classical
   have bad := unsat (assignment D)
-  rw [Std.Sat.CNF.eval, cnf, Array.all_map, Array.all_eq_false] at bad
+  rw [RamseyLogic.CNF.eval, cnf, Array.all_map, Array.all_eq_false] at bad
   obtain ⟨j, hj, hjfalse⟩ := bad
   let t := triples[j]
-  have h : Std.Sat.CNF.Clause.eval (assignment D) [lit t.1, lit t.2.1, lit t.2.2] = false :=
+  have h : RamseyLogic.CNF.Clause.eval (assignment D) [lit t.1, lit t.2.1, lit t.2.2] = false :=
     Bool.eq_false_iff.mpr hjfalse
-  simp only [Std.Sat.CNF.Clause.eval_cons, Std.Sat.CNF.Clause.eval_nil,
+  simp only [RamseyLogic.CNF.Clause.eval_cons, RamseyLogic.CNF.Clause.eval_nil,
     Bool.or_false, Bool.or_eq_false_iff, beq_eq_false_iff_ne] at h
   have shape : Shape t := of_decide_eq_true ((Array.all_eq_true.mp shape_check) j hj)
   obtain ⟨ha, hb, hc, hab, hbc, hd, hfar, htwo⟩ := shape
