@@ -1,0 +1,12 @@
+name = "isometric_ramsey"
+version = "1.0.0"
+defaultTargets = ["IsometricRamsey"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "IsometricRamsey"
+roots = ["RamseyFormula", "RamseySpan", "MaskTable", "RamseyMaskCertificate", "RamseyGeometry", "IsometricRamsey.Distance", "IsometricRamsey"]

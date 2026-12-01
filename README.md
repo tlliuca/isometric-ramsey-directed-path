@@ -32,6 +32,21 @@ python verification/verify_graph.py verification/graph.json
 
 It reads the adjacency list, computes distances from each vertex, generates the clauses, and branches on both directions of each undecided edge. A clause with a single remaining literal fixes its edge. When each branch ends with a false clause, the original formula is unsatisfiable. On the supplied input the verifier visits 2,287 search nodes, makes 27,612 forced assignments, and records 1,144 contradictory leaves.
 
+## Check the Lean proof
+
+With [Elan](https://github.com/leanprover/elan) installed, run these commands from the repository root.
+
+```sh
+lake exe cache get
+lake build
+```
+
+The package pins Lean and Mathlib to 4.33.1. The theorem `IsometricRamsey.bound_twenty_five` uses Mathlib's undirected graph distance. [Metric theorem](IsometricRamsey.lean)
+
+The SAT solver supplies a transcript of clause deductions. For each new clause Lean assumes all its literals are false, follows the listed earlier clauses to propagate forced literals, and checks that this produces a contradiction. The last deduction gives the empty clause. A separate Lean proof checks that each input clause describes an actual path in the graph, including the absence of a shared neighbor between the endpoints. [Certificate checker](MaskTable.lean) · [Geometry](RamseyGeometry.lean)
+
+The registry uses one statement file and one proof file. The statement contains the placeholder required by its format. The proof supplies the explicit graph of order 25. [Registry statement](submission/statements/mo-301400.lean) · [Registry proof](submission/proofs/mo-301400.lean)
+
 ## Attribution
 
 Graph construction, verification and submission by [@tlliuca](https://github.com/tlliuca) with OpenAI Codex. The problem and the previous upper bound are credited above. [Left to Solve problem page](https://lefttosolve.com/p/mo-301400)
